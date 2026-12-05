@@ -1,0 +1,24 @@
+id: nodejs
+name: Node.js
+description: Aplikasi atau bot Node.js. Unggah berkas ke /app lewat File Manager.
+category: Aplikasi
+image: node:lts-alpine
+port:
+  container: 3000
+  protocol: tcp
+cpu: 1
+memory_mb: 512
+pids_limit: 256
+mount_path: /app
+user: "1000:1000"
+tty: false
+command:
+  - sh
+  - -c
+  - |
+    if [ -f /app/index.js ]; then exec node /app/index.js; else
+      echo "Tidak ada /app/index.js. Unggah bot Anda lewat File Manager, lalu mulai ulang."
+      while true; do sleep 3600; done
+    fi
+env:
+  NODE_ENV: "production"

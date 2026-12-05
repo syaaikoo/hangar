@@ -1,0 +1,20 @@
+id: minecraft-paper
+name: Minecraft (Paper)
+description: Server Minecraft Paper via itzg/minecraft-server.
+category: Game
+image: itzg/minecraft-server:latest
+port:
+  container: 25565
+  protocol: tcp
+cpu: 2
+memory_mb: 4096
+pids_limit: 512
+mount_path: /data
+user: "1000:1000"
+tty: false
+env:
+  EULA: "TRUE"
+  TYPE: "PAPER"
+  MEMORY: "3G"
+  SERVER_NAME: "Hangar Minecraft"
+  ENABLE_RCON: "false"

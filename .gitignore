@@ -1,0 +1,21 @@
+# Dependencies
+web/node_modules/
+
+# Runtime data (database, volumes, backups)
+data/
+
+# Build artifacts
+/hangar
+/dist/
+*.exe
+*.tsbuildinfo
+
+# Local env
+.env
+.env.local
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.log

@@ -1,0 +1,32 @@
+services:
+  hangar:
+    build:
+      context: .
+      args:
+        VERSION: "1.0.0"
+    image: hangar:latest
+    container_name: hangar
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      HANGAR_ADDR: ":8080"
+      HANGAR_DATA_DIR: "/data"
+      # Set to "true" when serving over HTTPS directly.
+      HANGAR_SECURE_COOKIE: "false"
+      # Optional: bootstrap the first admin non-interactively.
+      # HANGAR_ADMIN_USER: "admin"
+      # HANGAR_ADMIN_PASSWORD: "change-me-please"
+    volumes:
+      # All Hangar state: database, server volumes, backups, custom templates.
+      - ./data:/data
+      # Host Docker daemon (never mounted into game/app containers).
+      - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    # Keep idle memory low and predictable.
+    mem_limit: 256m

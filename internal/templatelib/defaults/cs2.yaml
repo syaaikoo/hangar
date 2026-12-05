@@ -1,0 +1,18 @@
+id: cs2
+name: Counter-Strike 2
+description: Server CS2 dedikasi via joedwards32/cs2.
+category: Game
+image: joedwards32/cs2:latest
+port:
+  container: 27015
+  protocol: udp
+cpu: 2
+memory_mb: 4096
+pids_limit: 512
+mount_path: /home/steam/cs2-dedicated
+user: "1000:1000"
+tty: false
+env:
+  SERVER_NAME: "Hangar CS2"
+  SRCDS_TOKEN: ""
+  CS2_SERVER_PASS: ""

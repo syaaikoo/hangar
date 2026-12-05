@@ -1,0 +1,12 @@
+.git
+.gitignore
+data/
+web/node_modules/
+web/dist/
+hangar
+dist/
+*.log
+.env
+.env.*
+README.md
+LICENSE

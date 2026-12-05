@@ -1,0 +1,18 @@
+id: valheim
+name: Valheim
+description: Server Valheim dedikasi via itzg/valheim-server.
+category: Game
+image: itzg/valheim-server:latest
+port:
+  container: 2456
+  protocol: udp
+cpu: 2
+memory_mb: 4096
+pids_limit: 512
+mount_path: /config
+user: "1000:1000"
+tty: false
+env:
+  SERVER_NAME: "Hangar Valheim"
+  WORLD_NAME: "HangarWorld"
+  SERVER_PASS: "changeme"
