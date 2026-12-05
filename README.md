@@ -27,7 +27,7 @@ Panel kontrol server game & aplikasi **open-source (MIT)** dan **gratis**. Kelol
 Prasyarat: Docker Engine 24+ dan Docker Compose v2.
 
 ```bash
-git clone <repo> hangar && cd hangar
+git clone https://github.com/syaaikoo/hangar.git hangar && cd hangar
 docker compose up -d --build
 ```
 
