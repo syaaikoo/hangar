@@ -1,11 +1,16 @@
 # Hangar
 
+[![CI](https://github.com/syaaikoo/hangar/actions/workflows/ci.yml/badge.svg)](https://github.com/syaaikoo/hangar/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Panel kontrol server game & aplikasi **open-source (MIT)** dan **gratis**. Kelola Minecraft, CS2, Valheim, bot Node.js, dan lainnya lewat antarmuka web. Setiap server berjalan di **kontainer Docker terisolasi**, dikelola langsung melalui Docker Engine milik host.
 
 - Satu binary Go (UI React di-embed) dan satu image Docker.
 - Tanpa Redis, Postgres, atau layanan cloud. Database SQLite pure-Go (tanpa cgo).
 - Desain dark monochrome premium, responsif.
 - Hemat: penggunaan RAM idle di bawah 100 MB.
+
+![Dashboard Hangar](docs/dashboard.png)
 
 ---
 
@@ -19,6 +24,12 @@ Panel kontrol server game & aplikasi **open-source (MIT)** dan **gratis**. Kelol
 - **Backup & restore** (tar.gz) dan **log aktivitas**.
 - **Template bawaan**: Minecraft (Paper), Node.js, Valheim, CS2.
 - **Node lokal** sekarang, arsitektur siap multi-node.
+
+## Dokumentasi
+
+- [Arsitektur & model keamanan](docs/architecture.md) — komponen, alur permintaan, isolasi container, dan struktur data.
+- [Instalasi cepat](#instalasi-cepat-docker), [konfigurasi](#konfigurasi), dan [template](#template) di dokumen ini.
+- [Ringkasan API](#api-ringkas).
 
 ---
 
